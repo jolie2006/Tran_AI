@@ -1,0 +1,122 @@
+from google.colab import drive
+
+drive.mount('/content/drive')
+
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    precision_score,
+    recall_score,
+    confusion_matrix,
+    f1_score
+)
+
+file_path = "/content/drive/MyDrive/Datasets/Social_Network_Ads.csv"
+
+df = pd.read_csv(file_path)
+
+print("Dataset loaded successfully!")
+print("Number of rows: ", len(df))
+print("NUmber of columns: ", len(df.columns))
+
+print(df.head())
+print(df.columns)
+print(df.info())
+print(df.describe())
+
+features = [
+    "Age",
+    "EstimatedSalary"
+]
+X = df[features]
+
+y = df["Purchased"]
+
+print("Features:")
+print(X.head())
+
+print("\nTarget:")
+print(y.head())
+
+print(X.isnull().sum())
+
+X = X.copy()
+
+print("Missing values after cleaning:")
+print(X.isnull().sum())
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size = 0.20,
+    random_state = 42
+)
+
+print("Training data:", len(X_train))
+print("Testing data:", len(X_test))
+
+model = LogisticRegression(max_iter=1000)
+
+print(model)
+
+model.fit(X_train, y_train)
+
+print("Model training completed!")
+
+y_pred = model.predict(X_test)
+
+print("Predictions:")
+print(y_pred[:20])
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy:", accuracy)
+print("Accuracy percentage:", accuracy * 100, "%")
+
+Precision = precision_score(y_test, y_pred)
+
+print("Precision:", Precision)
+
+recall = recall_score(y_test, y_pred)
+
+print("Recall:", recall)
+
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+
+print(classification_report(y_test, y_pred))
+
+f1 = f1_score(y_test, y_pred)
+
+print("F1 Score:", f1)
+
+probabilities = model.predict_proba(X_test)
+
+print("Probabilities:")
+print(probabilities[:10])
+
+new_customer = pd.DataFrame({
+    "Age": [30],
+    "EstimatedSalary": [87000]
+})
+prediction = model.predict(new_customer)
+probability = model.predict_proba(new_customer)
+
+print("Prediction", prediction)
+print("Probability of purchased",
+      probability[0][1])
+print("Probability of not purchased",
+      probability[0][0])
+
+if prediction [0] == 1:
+  print("Customer will purchase the product")
+else:
+  print("Customer will not purchase the product")
