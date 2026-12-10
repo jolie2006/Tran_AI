@@ -7,3 +7,5 @@ This project looks at a real business problem. Organizations struggle to set fai
 ## 3. AI Design for Data Science Job Salary
 This document breaks down the technical design of the salary prediction model in more detail.
 ## 4. Logistic Regression Model
+This project predicts whether a student will pass or fail an exam. Students prepare differently, and it can be hard to tell early on who might need extra support. Using a Kaggle dataset of 500 students, I built a supervised learning (classification) model with Logistic Regression that predicts Pass (1) or Fail (0) from two features: study hours and previous exam score. The model reached 86% accuracy on the test data. Study hours had the strongest effect on passing. For example, a student who studied 4 hours and scored 85 on the previous exam was predicted to fail, with a 74% probability.
+## 5. Supervised ML
